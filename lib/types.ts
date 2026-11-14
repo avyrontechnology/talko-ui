@@ -14,7 +14,7 @@ export interface CallCreatePayload {
   entity_id?: string;
   entity_name?: string;
   workspace_id?: number;
-  partner_id?: number;
+  partner_id?: string;
   agent_number?: string;
   to_number?: string;
   cloud_agent_number?: string;
@@ -139,7 +139,7 @@ export interface ChannelPoolStatus {
 /* ---------- Partners ---------- */
 export interface PartnerConfig {
   id: string;
-  partner_id: number;
+  partner_id: string;
   client_id?: string | null;
   vendor_id: string;
   vendor_config_id?: string;
@@ -147,7 +147,7 @@ export interface PartnerConfig {
   enable_round_robin?: boolean;
   enable_agent_mapping?: boolean;
   enable_workspace?: boolean;
-  workspace_ids?: number[];
+  workspace_ids?: string[];
   dialer_enabled?: boolean;
   created_at?: string;
   updated_at?: string;
@@ -164,7 +164,7 @@ export type DidStatus =
 export interface DidRecord {
   did_number: string;
   status: DidStatus;
-  partner_id?: number | null;
+  partner_id?: string | null;
   workspace_id?: number | null;
   agent_id?: string | null;
   vendor_id?: string;
@@ -188,7 +188,7 @@ export interface PoolUtilizationRow {
 export interface AgentMapping {
   id: string;
   agent_id: string;
-  partner_id: number;
+  partner_id: string;
   workspace_id?: number;
   agent_number?: string;
   is_active?: boolean;
@@ -200,7 +200,7 @@ export interface AgentMapping {
 /* ---------- Custom fields ---------- */
 export interface CustomField {
   id: string;
-  partner_id?: number;
+  partner_id?: string;
   entity_type: string;
   field_name: string;
   field_slug: string;
@@ -217,7 +217,7 @@ export interface CustomField {
 export interface ApiKeyItem {
   id: string;
   key_prefix: string;
-  partner_id: number;
+  partner_id: string;
   label?: string;
   is_active: boolean;
   created_at?: string;
@@ -227,7 +227,7 @@ export interface ApiKeyItem {
 
 export interface WebhookConfig {
   id: string;
-  partner_id: number;
+  partner_id: string;
   url: string;
   is_active: boolean;
   subscribed_events: string[];
@@ -238,7 +238,7 @@ export interface WebhookConfig {
 
 export interface WebhookDelivery {
   id: string;
-  partner_id: number;
+  partner_id: string;
   event_type: string;
   event_id: string;
   url: string;
@@ -253,7 +253,7 @@ export interface WebhookDelivery {
 /* ---------- Clients (partner-scoped) ---------- */
 export interface ClientItem {
   id: string;
-  partner_id: number;
+  partner_id: string;
   name: string;
   contact_name?: string | null;
   email?: string | null;
@@ -278,7 +278,7 @@ export interface RateCard {
 
 export interface Ledger {
   id: string;
-  partner_id: number;
+  partner_id: string;
   client_id?: string | null;
   balance: number;
   currency: string;
@@ -287,7 +287,7 @@ export interface Ledger {
 
 export interface BillingTransaction {
   id: string;
-  partner_id: number;
+  partner_id: string;
   client_id?: string | null;
   kind: string;
   amount: number;

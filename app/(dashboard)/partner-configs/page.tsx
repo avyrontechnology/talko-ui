@@ -73,11 +73,11 @@ export default function PartnerConfigsPage() {
     setError("");
     try {
       await createPartnerConfig({
-        partner_id: Number(form.partner_id),
+        partner_id: form.partner_id,
         ...(form.client_id.trim() ? { client_id: form.client_id.trim() } : {}),
         vendor_id: form.vendor_id,
         vendor_config_id: form.vendor_config_id,
-        workspace_ids: form.workspace_ids.split(",").map((s) => s.trim()).filter(Boolean).map(Number).filter((n) => Number.isInteger(n)),
+        workspace_ids: form.workspace_ids.split(",").map((s) => s.trim()).filter(Boolean),
       });
       setForm({ partner_id: "", client_id: "", vendor_id: "", vendor_config_id: "", workspace_ids: "" });
       await load();

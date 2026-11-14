@@ -155,7 +155,7 @@ export default function BillingPage() {
               act(
                 () =>
                   topupLedger({
-                    partner_id: Number(partnerId.trim()),
+                    partner_id: partnerId.trim(),
                     amount: Number(topupForm.amount),
                     enforce_balance: topupForm.enforce,
                   }),

@@ -89,7 +89,7 @@ export default function ClientsPage() {
     await act(
       () =>
         createClient({
-          partner_id: Number(owner),
+          partner_id: owner,
           name: form.name.trim(),
           ...(form.contact_name.trim() ? { contact_name: form.contact_name.trim() } : {}),
           ...(form.email.trim() ? { email: form.email.trim() } : {}),

@@ -47,7 +47,7 @@ export default function ApiKeysPage() {
     setError("");
     setNewKey("");
     try {
-      const out = await createApiKey({ partner_id: Number(partnerId), label: label || undefined });
+      const out = await createApiKey({ partner_id: partnerId, label: label || undefined });
       setNewKey(out.key);
       setLabel("");
       await load();

@@ -27,7 +27,7 @@ import type {
 
 export interface AuthContext {
   user_id: number | null;
-  partner_id: number | null;
+  partner_id: string | null;
   auth_type: "jwt" | "api_key";
   is_superadmin: boolean;
   role: string | null;
@@ -41,14 +41,14 @@ export interface TalkoUser {
   name: string;
   phone?: string | null;
   role: string;
-  partner_id?: number | null;
+  partner_id?: string | null;
   is_active: boolean;
 }
 
 export const fetchTalkoUsers = () => getData<TalkoUser[]>(endpoints.authUsers);
-export const createTalkoUser = (body: { name: string; email: string; phone?: string; password: string; role?: string; partner_id?: number | null }) =>
+export const createTalkoUser = (body: { name: string; email: string; phone?: string; password: string; role?: string; partner_id?: string | null }) =>
   postData<TalkoUser>(endpoints.authUsers, body);
-export const updateTalkoUser = (id: string, body: { role?: string; partner_id?: number | null; is_active?: boolean }) =>
+export const updateTalkoUser = (id: string, body: { role?: string; partner_id?: string | null; is_active?: boolean }) =>
   patchData<TalkoUser>(endpoints.authUserById(id), body);
 export const fetchHealth = () => getData<HealthResponse>(endpoints.health);
 
@@ -168,11 +168,11 @@ export const fetchDidList = (params: Record<string, string | number>) =>
   );
 export const fetchDidStatusMeta = () => getData(endpoints.didsStatusMeta);
 export const assignAiAgentDid = (body: {
-  partner_id: number;
+  partner_id: string;
   agent_bot_id?: string | number;
   did_number?: string;
 }) => postData(endpoints.didsAssignAi, body);
-export const releaseAiAgentDid = (body: { partner_id: number; agent_bot_id: string }) =>
+export const releaseAiAgentDid = (body: { partner_id: string; agent_bot_id: string }) =>
   postData(endpoints.didsReleaseAi, body);
 export const fetchAiAvailableDids = (partner_id: string | number) =>
   getData(endpoints.didsAiAvailable, { params: { partner_id } });
@@ -186,7 +186,7 @@ export const importExternalDids = (body: {
 }) => postData(endpoints.didsExternalImport, body);
 export const provisionInternalDid = (body: {
   parent_did_number: string;
-  partner_id: number;
+  partner_id: string;
   workspace_id?: number;
   agent_id?: number;
   vendor_config_id?: string;
@@ -194,7 +194,7 @@ export const provisionInternalDid = (body: {
 export const mapExternalInternalDid = (body: {
   external_did_number: string;
   internal_did_number: string;
-  partner_id: number;
+  partner_id: string;
 }) => postData(endpoints.didsMapExternalInternal, body);
 export const fetchPoolUtilization = (params: { vendor_id?: string } = {}) =>
   getData<{ utilization: { did_layer: string; status: string; count: number }[] }>(
@@ -244,10 +244,10 @@ export const updatePartnerConfig = (id: string, body: Record<string, unknown>) =
 /* ---------- Agent mapping ---------- */
 export const fetchAgentMappings = (params?: { agent_id?: string; partner_id?: string }) =>
   getData<AgentMapping[]>(endpoints.agentMapping, { params });
-export const createAgentMapping = (body: { agent_id: string; partner_id: number }) =>
+export const createAgentMapping = (body: { agent_id: string; partner_id: string }) =>
   postData(endpoints.agentMapping, body);
 export const createWorkspaceMapping = (body: {
-  partner_id: number;
+  partner_id: string;
   workspace_id: number;
   agent_id: string;
   agent_number?: string;
@@ -267,7 +267,7 @@ export const deleteCustomField = (id: string) =>
   deleteData(endpoints.customFieldById(id));
 
 /* ---------- API keys ---------- */
-export const createApiKey = (body: { partner_id: number; label?: string }) =>
+export const createApiKey = (body: { partner_id: string; label?: string }) =>
   postData<
     ApiKeyItem & { key: string; key_prefix: string }
   >(endpoints.apiKeys, body);
@@ -280,7 +280,7 @@ export const revokeApiKey = (id: string) => postData(endpoints.apiKeyRevoke(id))
 
 /* ---------- Webhooks ---------- */
 export const createWebhookConfig = (body: {
-  partner_id: number;
+  partner_id: string;
   url: string;
   subscribed_events?: string[];
 }) => postData<WebhookConfig>(endpoints.webhookConfig, body);
@@ -305,7 +305,7 @@ export const fetchClients = (partner_id?: string | number, active_only = false) 
   );
 export const fetchClient = (id: string) => getData<ClientItem>(endpoints.clientById(id));
 export const createClient = (body: {
-  partner_id: number;
+  partner_id: string;
   name: string;
   contact_name?: string;
   email?: string;
@@ -339,7 +339,7 @@ export const saveRateCard = (body: {
   currency?: string;
 }) => postData<RateCard>(endpoints.billingRateCards, body);
 export const topupLedger = (body: {
-  partner_id: number;
+  partner_id: string;
   amount: number;
   client_id?: string;
   currency?: string;

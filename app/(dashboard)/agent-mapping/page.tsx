@@ -33,7 +33,7 @@ export default function AgentMappingPage() {
   const create = async () => {
     setError("");
     try {
-      await createAgentMapping({ agent_id: agentId, partner_id: Number(partnerId) });
+      await createAgentMapping({ agent_id: agentId, partner_id: partnerId });
       await load();
     } catch (e) {
       setError(apiErrorMessage(e));
@@ -44,7 +44,7 @@ export default function AgentMappingPage() {
     setError("");
     try {
       await createWorkspaceMapping({
-        partner_id: Number(partnerId),
+        partner_id: partnerId,
         workspace_id: Number(workspaceForm.workspace_id),
         agent_id: workspaceForm.agent_id,
         agent_number: workspaceForm.agent_number || undefined,

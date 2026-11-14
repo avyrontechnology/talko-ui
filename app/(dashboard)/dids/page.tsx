@@ -218,7 +218,7 @@ export default function DidsPage() {
             if (!provisionForm.parent_did_number || !provisionForm.partner_id) { setError("Parent DID + Partner required"); return; }
             act(() => provisionInternalDid({
               parent_did_number: provisionForm.parent_did_number,
-              partner_id: Number(provisionForm.partner_id),
+              partner_id: provisionForm.partner_id,
               workspace_id: provisionForm.workspace_id ? Number(provisionForm.workspace_id) : undefined,
               agent_id: provisionForm.agent_id ? Number(provisionForm.agent_id) : undefined,
             }), "Internal DID provisioned");
@@ -233,7 +233,7 @@ export default function DidsPage() {
           </div>
           <Button size="sm" className="mt-2" variant="outline" onClick={() => {
             if (!mapForm.external_did_number || !mapForm.internal_did_number || !mapForm.partner_id) { setError("External + Internal + Partner required"); return; }
-            act(() => mapExternalInternalDid({ external_did_number: mapForm.external_did_number, internal_did_number: mapForm.internal_did_number, partner_id: Number(mapForm.partner_id) }), "Mapping updated");
+            act(() => mapExternalInternalDid({ external_did_number: mapForm.external_did_number, internal_did_number: mapForm.internal_did_number, partner_id: mapForm.partner_id }), "Mapping updated");
           }}>Map</Button>
         </Card>
       </div>
@@ -280,15 +280,15 @@ export default function DidsPage() {
           </div>
           <div className="mt-2 flex gap-2">
             <Button size="sm" variant="outline" onClick={() => act(() => {
-              const body: { partner_id: number; did_number?: string; agent_bot_id?: number } = {
-                partner_id: Number(aiForm.partner_id),
+              const body: { partner_id: string; did_number?: string; agent_bot_id?: number } = {
+                partner_id: aiForm.partner_id,
               };
               if (aiForm.did_number) body.did_number = aiForm.did_number;
               // Empty = partner-only VoiceAI path (backend leaves agent_bot_id=0).
               if (aiForm.agent_bot_id !== "") body.agent_bot_id = Number(aiForm.agent_bot_id);
               return assignAiAgentDid(body);
             }, "AI DID assigned")}>Assign AI DID</Button>
-            <Button size="sm" variant="outline" onClick={() => act(() => releaseAiAgentDid({ partner_id: Number(aiForm.partner_id), agent_bot_id: aiForm.agent_bot_id }), "AI DID released")}>Release</Button>
+            <Button size="sm" variant="outline" onClick={() => act(() => releaseAiAgentDid({ partner_id: aiForm.partner_id, agent_bot_id: aiForm.agent_bot_id }), "AI DID released")}>Release</Button>
           </div>
         </Card>
       </div>

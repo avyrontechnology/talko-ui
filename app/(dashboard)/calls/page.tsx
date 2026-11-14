@@ -105,7 +105,7 @@ export default function CallsPage() {
               run(() =>
                 createCall({
                   workspace_id: create.workspace_id ? Number(create.workspace_id) : undefined,
-                  partner_id: create.partner_id ? Number(create.partner_id) : undefined,
+                  partner_id: create.partner_id || undefined,
                   agent_number: create.enable_ai_bridge ? undefined : create.agent_number || undefined,
                   to_number: create.to_number || undefined,
                   enable_ai_bridge: create.enable_ai_bridge || undefined,

@@ -20,7 +20,7 @@ export interface SignupPayload {
   email: string;
   phone_number: string;
   password: string;
-  partner_id?: number;
+  partner_id?: string;
 }
 
 function stripTrailingSlashes(url: string): string {

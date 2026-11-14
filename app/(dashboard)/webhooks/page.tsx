@@ -49,7 +49,7 @@ export default function WebhooksPage() {
     setError("");
     try {
       const c = await createWebhookConfig({
-        partner_id: Number(partnerId),
+        partner_id: partnerId,
         url,
         subscribed_events: events.split(",").map((s) => s.trim()).filter(Boolean),
       });

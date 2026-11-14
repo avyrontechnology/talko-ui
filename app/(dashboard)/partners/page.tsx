@@ -39,7 +39,7 @@ export default function PartnersPage() {
     dialer_enabled: false,
   });
   const [keyLabel, setKeyLabel] = useState("onboarding");
-  const [createdPartnerId, setCreatedPartnerId] = useState<number | null>(null);
+  const [createdPartnerId, setCreatedPartnerId] = useState<string | null>(null);
   const [newKey, setNewKey] = useState("");
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
@@ -77,11 +77,7 @@ export default function PartnersPage() {
       setUsersError("Name, email and password are required");
       return;
     }
-    const pid = addUser.partner_id.trim() ? Number(addUser.partner_id.trim()) : null;
-    if (addUser.partner_id.trim() && !Number.isFinite(pid)) {
-      setUsersError("Partner ID must be numeric");
-      return;
-    }
+    const pid = addUser.partner_id.trim() || null;
     if (addUser.role !== "superadmin" && pid == null) {
       setUsersError("Non-superadmin users need a partner ID");
       return;
@@ -113,7 +109,7 @@ export default function PartnersPage() {
     try {
       await updateTalkoUser(id, {
         role: editRole,
-        partner_id: editPartner.trim() ? Number(editPartner.trim()) : null,
+        partner_id: editPartner.trim() || null,
         is_active: editActive,
       });
       setEditingUser(null);
@@ -156,8 +152,8 @@ export default function PartnersPage() {
 
   const create = async () => {
     setError("");
-    const pid = Number(form.partner_id);
-    if (!Number.isFinite(pid) || !form.vendor_id || !form.vendor_config_id) {
+    const pid = form.partner_id.trim() || null;
+    if (!pid || !form.vendor_id || !form.vendor_config_id) {
       setError("Partner ID, vendor and vendor config are required");
       return;
     }
@@ -178,7 +174,7 @@ export default function PartnersPage() {
           .filter((n) => Number.isFinite(n)),
       });
       setCreatedPartnerId(pid);
-      setScope(String(pid));
+      setScope(pid);
       setStep(2);
     } catch (e) {
       setError(apiErrorMessage(e));
@@ -249,7 +245,7 @@ export default function PartnersPage() {
           <div className="grid gap-3.5 sm:grid-cols-2">
             <div>
               <Label>Partner ID (console)</Label>
-              <Input value={form.partner_id} onChange={(e) => setForm({ ...form, partner_id: e.target.value })} placeholder="e.g. 9" className="h-10" />
+              <Input value={form.partner_id} onChange={(e) => setForm({ ...form, partner_id: e.target.value })} placeholder="e.g. 550e8400-..." className="h-10" />
             </div>
             <div>
               <Label>Workspace IDs (CSV)</Label>
