@@ -73,6 +73,7 @@ export const endpoints = {
   // Partner configs
   partnerConfigs: "/partner_configs",
   partnerConfigById: (id: string) => `/partner_configs/${id}`,
+  consolePartners: "/partner_configs/console-partners",
 
   // Agent mapping
   agentMapping: "/call_agent_mapping",

@@ -4,10 +4,16 @@ import { useEffect, useState } from "react";
 import { Users } from "lucide-react";
 import { Badge, Button, Card, Input, Label, Select } from "@/components/ui";
 import { PageHeader, ErrorBox, EmptyState } from "@/components/page";
-import { createPartnerConfig, fetchClients, fetchPartnerConfigs, updatePartnerConfig } from "@/lib/services";
+import {
+  createPartnerConfig,
+  fetchClients,
+  fetchConsolePartners,
+  fetchPartnerConfigs,
+  updatePartnerConfig,
+} from "@/lib/services";
 import { apiErrorMessage } from "@/lib/api-client";
 import { useAuthStore } from "@/store/auth-store";
-import type { ClientItem, PartnerConfig } from "@/lib/types";
+import type { ClientItem, ConsolePartner, PartnerConfig } from "@/lib/types";
 
 export default function PartnerConfigsPage() {
   const isSuperadmin = useAuthStore((s) => s.isSuperadmin);
@@ -34,6 +40,21 @@ export default function PartnerConfigsPage() {
   });
   const [clients, setClients] = useState<ClientItem[]>([]);
   const [clientsLoading, setClientsLoading] = useState(false);
+  const [consolePartners, setConsolePartners] = useState<ConsolePartner[]>([]);
+  const [consolePartnersLoading, setConsolePartnersLoading] = useState(false);
+  const [consolePartnersError, setConsolePartnersError] = useState("");
+
+  const loadConsolePartners = async () => {
+    setConsolePartnersLoading(true);
+    setConsolePartnersError("");
+    try {
+      setConsolePartners(await fetchConsolePartners());
+    } catch (e) {
+      setConsolePartnersError(apiErrorMessage(e));
+    } finally {
+      setConsolePartnersLoading(false);
+    }
+  };
 
   const loadClients = async (partnerId: string) => {
     const pid = partnerId.trim();
@@ -67,6 +88,7 @@ export default function PartnerConfigsPage() {
     // Initial data load on mount.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     load();
+    void loadConsolePartners();
   }, []);
 
   const create = async () => {
@@ -171,7 +193,25 @@ export default function PartnerConfigsPage() {
       <Card className="mb-3 p-4">
         <h2 className="mb-2 font-medium">Create partner config</h2>
         <div className="grid gap-2 md:grid-cols-5">
-          <div><Label>Partner ID *</Label><Input value={form.partner_id} onChange={(e) => { setForm({ ...form, partner_id: e.target.value, client_id: "" }); void loadClients(e.target.value); }} /></div>
+          <div>
+            <Label>Partner *</Label>
+            <Select
+              value={form.partner_id}
+              onChange={(e) => {
+                setForm({ ...form, partner_id: e.target.value, client_id: "" });
+                void loadClients(e.target.value);
+              }}
+            >
+              <option value="">— select a partner —</option>
+              {consolePartners.map((p) => (
+                <option key={p.partner_id} value={p.partner_id}>
+                  {p.name} ({p.partner_id.slice(-6)})
+                </option>
+              ))}
+            </Select>
+            {consolePartnersLoading && <p className="mt-1 text-xs text-zinc-400">Loading partners…</p>}
+            {consolePartnersError && <p className="mt-1 text-xs text-red-500">{consolePartnersError}</p>}
+          </div>
           <div>
             <Label>Client (optional)</Label>
             <Select value={form.client_id} onChange={(e) => setForm({ ...form, client_id: e.target.value })}>

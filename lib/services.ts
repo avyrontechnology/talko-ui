@@ -7,6 +7,7 @@ import type {
   CallCreatePayload,
   Cdr,
   ClientItem,
+  ConsolePartner,
   CustomField,
   DidRecord,
   HangupPayload,
@@ -240,6 +241,8 @@ export const createPartnerConfig = (body: Record<string, unknown>) =>
   postData(endpoints.partnerConfigs, body);
 export const updatePartnerConfig = (id: string, body: Record<string, unknown>) =>
   patchData(endpoints.partnerConfigById(id), body);
+export const fetchConsolePartners = () =>
+  getData<ConsolePartner[]>(endpoints.consolePartners);
 
 /* ---------- Agent mapping ---------- */
 export const fetchAgentMappings = (params?: { agent_id?: string; partner_id?: string }) =>

@@ -250,6 +250,13 @@ export interface WebhookDelivery {
   created_at?: string;
 }
 
+/* ---------- Console partners (picker source) ---------- */
+export interface ConsolePartner {
+  partner_id: string;
+  name: string;
+  is_active: boolean;
+}
+
 /* ---------- Clients (partner-scoped) ---------- */
 export interface ClientItem {
   id: string;
