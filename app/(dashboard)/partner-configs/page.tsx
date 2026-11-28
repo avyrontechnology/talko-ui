@@ -9,11 +9,13 @@ import {
   fetchClients,
   fetchConsolePartners,
   fetchPartnerConfigs,
+  fetchVendorConfigs,
+  fetchVendors,
   updatePartnerConfig,
 } from "@/lib/services";
 import { apiErrorMessage } from "@/lib/api-client";
 import { useAuthStore } from "@/store/auth-store";
-import type { ClientItem, ConsolePartner, PartnerConfig } from "@/lib/types";
+import type { ClientItem, ConsolePartner, PartnerConfig, Vendor, VendorConfig } from "@/lib/types";
 
 export default function PartnerConfigsPage() {
   const isSuperadmin = useAuthStore((s) => s.isSuperadmin);
@@ -43,6 +45,12 @@ export default function PartnerConfigsPage() {
   const [consolePartners, setConsolePartners] = useState<ConsolePartner[]>([]);
   const [consolePartnersLoading, setConsolePartnersLoading] = useState(false);
   const [consolePartnersError, setConsolePartnersError] = useState("");
+  const [vendors, setVendors] = useState<Vendor[]>([]);
+  const [vendorsLoading, setVendorsLoading] = useState(false);
+  const [vendorsError, setVendorsError] = useState("");
+  const [vendorConfigs, setVendorConfigs] = useState<VendorConfig[]>([]);
+  const [vendorConfigsLoading, setVendorConfigsLoading] = useState(false);
+  const [vendorConfigsError, setVendorConfigsError] = useState("");
 
   const loadConsolePartners = async () => {
     setConsolePartnersLoading(true);
@@ -53,6 +61,30 @@ export default function PartnerConfigsPage() {
       setConsolePartnersError(apiErrorMessage(e));
     } finally {
       setConsolePartnersLoading(false);
+    }
+  };
+
+  const loadVendors = async () => {
+    setVendorsLoading(true);
+    setVendorsError("");
+    try {
+      setVendors(await fetchVendors());
+    } catch (e) {
+      setVendorsError(apiErrorMessage(e));
+    } finally {
+      setVendorsLoading(false);
+    }
+  };
+
+  const loadVendorConfigs = async () => {
+    setVendorConfigsLoading(true);
+    setVendorConfigsError("");
+    try {
+      setVendorConfigs(await fetchVendorConfigs());
+    } catch (e) {
+      setVendorConfigsError(apiErrorMessage(e));
+    } finally {
+      setVendorConfigsLoading(false);
     }
   };
 
@@ -89,6 +121,8 @@ export default function PartnerConfigsPage() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     load();
     void loadConsolePartners();
+    void loadVendors();
+    void loadVendorConfigs();
   }, []);
 
   const create = async () => {
@@ -222,8 +256,40 @@ export default function PartnerConfigsPage() {
             </Select>
             {clientsLoading && <p className="mt-1 text-xs text-zinc-400">Loading clients…</p>}
           </div>
-          <div><Label>Vendor ID *</Label><Input value={form.vendor_id} onChange={(e) => setForm({ ...form, vendor_id: e.target.value })} /></div>
-          <div><Label>Vendor config ID *</Label><Input value={form.vendor_config_id} onChange={(e) => setForm({ ...form, vendor_config_id: e.target.value })} /></div>
+          <div>
+            <Label>Vendor *</Label>
+            <Select
+              value={form.vendor_id}
+              onChange={(e) => setForm({ ...form, vendor_id: e.target.value, vendor_config_id: "" })}
+            >
+              <option value="">— select a vendor —</option>
+              {vendors.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.name}
+                </option>
+              ))}
+            </Select>
+            {vendorsLoading && <p className="mt-1 text-xs text-zinc-400">Loading vendors…</p>}
+            {vendorsError && <p className="mt-1 text-xs text-red-500">{vendorsError}</p>}
+          </div>
+          <div>
+            <Label>Vendor config *</Label>
+            <Select
+              value={form.vendor_config_id}
+              onChange={(e) => setForm({ ...form, vendor_config_id: e.target.value })}
+            >
+              <option value="">— select a vendor config —</option>
+              {vendorConfigs
+                .filter((vc) => !form.vendor_id || vc.vendor_id === form.vendor_id)
+                .map((vc) => (
+                  <option key={vc.id} value={vc.id}>
+                    {vc.name ?? vc.id.slice(-6)}
+                  </option>
+                ))}
+            </Select>
+            {vendorConfigsLoading && <p className="mt-1 text-xs text-zinc-400">Loading vendor configs…</p>}
+            {vendorConfigsError && <p className="mt-1 text-xs text-red-500">{vendorConfigsError}</p>}
+          </div>
           <div><Label>Workspace IDs</Label><Input value={form.workspace_ids} onChange={(e) => setForm({ ...form, workspace_ids: e.target.value })} placeholder="12, 34" /></div>
         </div>
         <Button size="sm" className="mt-2" onClick={create} disabled={!form.partner_id || !form.vendor_id || !form.vendor_config_id}>Create</Button>
