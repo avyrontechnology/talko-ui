@@ -34,7 +34,6 @@ export default function DidsPage() {
   const [didLayer, setDidLayer] = useState("");
   const [workspaceId, setWorkspaceId] = useState("");
   const [didFilter, setDidFilter] = useState("");
-  const [includePool, setIncludePool] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
   const [assignJson, setAssignJson] = useState('{"dids_for_workspace": []}');
   const [pool, setPool] = useState<{ did_layer: string; status: string; count: number }[]>([]);
@@ -70,7 +69,6 @@ export default function DidsPage() {
       if (didLayer) params.did_layer = didLayer;
       if (workspaceId) params.workspace_id = workspaceId;
       if (didFilter) params.did_number = didFilter;
-      if (includePool) params.include_pool = "true";
       const data = await fetchDidList(params);
       setRows(data.dids ?? []);
       setTotal(data.total ?? null);
@@ -140,10 +138,6 @@ export default function DidsPage() {
             <Button size="sm" variant="outline" onClick={() => workspaceId && act(() => fetchDidsByWorkspace(workspaceId), "Loaded workspace DIDs — see response in table refresh")}>By workspace</Button>
             <Button size="sm" variant="outline" onClick={() => act(async () => { const d = await fetchAiAvailableDids(aiForm.partner_id || defaultPartner || "0"); setRows([]); setMsg(JSON.stringify(d).slice(0, 500)); }, "Fetched AI-available DIDs")}>AI free</Button>
           </div>
-          <label className="flex items-end gap-1.5 pb-1.5 text-sm">
-            <input type="checkbox" checked={includePool} onChange={(e) => setIncludePool(e.target.checked)} />
-            Include pool (superadmin)
-          </label>
         </div>
       </Card>
 
@@ -156,7 +150,7 @@ export default function DidsPage() {
         </Card>
       )}
 
-      {loading ? <TableSkeleton rows={6} cols={8} /> : rows.length === 0 ? <EmptyState message="No normal DIDs in inventory." hint="Unassigned wholesaler-pool stock won't show here unless you check 'Include pool' (superadmin only) — see Pool utilization below for counts. AI-agent DIDs appear in the panel further down." /> : (
+      {loading ? <TableSkeleton rows={6} cols={8} /> : rows.length === 0 ? <EmptyState message="No normal DIDs in inventory." hint="Superadmins see every partner's DIDs plus unassigned pool stock automatically; other roles see only their own partner. AI-agent DIDs appear in the panel further down." /> : (
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[900px] text-sm">
             <thead><tr className="border-b bg-zinc-50 text-left text-xs uppercase text-zinc-500"><th className="px-3 py-2"></th><th className="px-3 py-2">DID</th><th className="px-3 py-2">Layer</th><th className="px-3 py-2">Parent</th><th className="px-3 py-2">Status</th><th className="px-3 py-2">Partner</th><th className="px-3 py-2">Board</th><th className="px-3 py-2">Agent</th></tr></thead>
