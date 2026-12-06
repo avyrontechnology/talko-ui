@@ -174,6 +174,7 @@ export interface DidRecord {
   mapped_date?: string | null;
   did_layer?: DidLayer;
   parent_did_number?: string | null;
+  did_type?: "normal" | "ai_agent";
 }
 
 export type DidLayer = "external" | "internal";

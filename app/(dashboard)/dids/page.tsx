@@ -150,15 +150,16 @@ export default function DidsPage() {
         </Card>
       )}
 
-      {loading ? <TableSkeleton rows={6} cols={8} /> : rows.length === 0 ? <EmptyState message="No normal DIDs in inventory." hint="Superadmins see every partner's DIDs plus unassigned pool stock automatically; other roles see only their own partner. AI-agent DIDs appear in the panel further down." /> : (
+      {loading ? <TableSkeleton rows={6} cols={9} /> : rows.length === 0 ? <EmptyState message="No normal DIDs in inventory." hint="Superadmins see every partner's DIDs (normal + AI-agent) plus unassigned pool stock automatically; other roles see only their own partner's normal DIDs." /> : (
         <Card className="overflow-x-auto">
-          <table className="w-full min-w-[900px] text-sm">
-            <thead><tr className="border-b bg-zinc-50 text-left text-xs uppercase text-zinc-500"><th className="px-3 py-2"></th><th className="px-3 py-2">DID</th><th className="px-3 py-2">Layer</th><th className="px-3 py-2">Parent</th><th className="px-3 py-2">Status</th><th className="px-3 py-2">Partner</th><th className="px-3 py-2">Board</th><th className="px-3 py-2">Agent</th></tr></thead>
+          <table className="w-full min-w-[960px] text-sm">
+            <thead><tr className="border-b bg-zinc-50 text-left text-xs uppercase text-zinc-500"><th className="px-3 py-2"></th><th className="px-3 py-2">DID</th><th className="px-3 py-2">Type</th><th className="px-3 py-2">Layer</th><th className="px-3 py-2">Parent</th><th className="px-3 py-2">Status</th><th className="px-3 py-2">Partner</th><th className="px-3 py-2">Board</th><th className="px-3 py-2">Agent</th></tr></thead>
             <tbody>
               {rows.map((d) => (
                 <tr key={d.did_number} className="border-b last:border-0">
                   <td className="px-3 py-2"><input type="checkbox" checked={selected.includes(d.did_number)} onChange={() => toggle(d.did_number)} /></td>
                   <td className="px-3 py-2 font-mono text-xs">{d.did_number}</td>
+                  <td className="px-3 py-2"><Badge tone={d.did_type === "ai_agent" ? "red" : "zinc"}>{d.did_type === "ai_agent" ? "AI agent" : "Normal"}</Badge></td>
                   <td className="px-3 py-2"><Badge tone={d.did_layer === "internal" ? "blue" : "green"}>{d.did_layer ?? "external"}</Badge></td>
                   <td className="px-3 py-2 font-mono text-xs">{d.parent_did_number ?? "—"}</td>
                   <td className="px-3 py-2"><Badge tone={d.status === "available" ? "green" : d.status === "mapped" ? "blue" : "amber"}>{d.status}</Badge></td>
